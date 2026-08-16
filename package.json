@@ -1,0 +1,17 @@
+{
+  "name": "eedu-platform",
+  "private": true,
+  "description": "Education CRM backend + frontend-crm + EEDU Lingo — bitta joydan boshqarish uchun.",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix lingo && npm install --prefix frontend-crm",
+    "dev": "concurrently -k -n CRM-API,CRM-WEB,LINGO -c blue,magenta,green \"npm run dev --prefix backend\" \"npm run dev --prefix frontend-crm\" \"npm run dev --prefix lingo\"",
+    "dev:all": "concurrently -k -n CRM-API,CRM-WEB,LINGO -c blue,magenta,green \"npm run dev --prefix backend\" \"npm run dev --prefix frontend-crm\" \"npm run dev --prefix lingo\"",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:lingo": "npm run dev --prefix lingo",
+    "dev:crm-web": "npm run dev --prefix frontend-crm",
+    "seed": "npm run seed --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
